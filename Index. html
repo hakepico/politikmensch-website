@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Modell politischer Grundtypen: Ein neuer Ansatz zur Bestimmung, Unterscheidung und Erklärung politischer Einstellungen." />
+<title>politikmensch · Modell politischer Grundtypen</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="bilder1.js"></script>
+<script src="bilder2.js"></script>
+<script src="bilder3.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(23,23,23,.55); backdrop-filter: blur(2px); overflow-y: auto; }
+  .overlay-card { max-width: 42rem; width: 100%; margin: 2rem auto; background: #fff; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+  details > summary { cursor: pointer; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .acc-icon { transform: rotate(45deg); }
+  .acc-icon { transition: transform .2s; }
+  nav a.aktiv { background: #171717; color: #fff; }
+</style>
+</head>
+<body class="bg-neutral-50 text-neutral-800">
+
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-neutral-200">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#start" class="flex items-center gap-2">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABWCAYAAABVVmH3AAASdklEQVR42u2d549VVRTFnx27oljR8MG/wIK9ffKDwQomGo1ijxq7EjV2EwuisbeIvWDB3ksUjV3BLjZssYC9i+Axv52slz2bc+8rc1+BMMnNm3nM3HfuOvusvXY5h1pa+NWRr9pCCBYCuxDYRl9z5swZ8Dp37tzC3/3vv//s33nl0hfv6f345d/XZ+R+b74BttnBx4cVsBG83FcOTP2dv6+fLH6ePXv2gmuxHkhdjSyVC8B06R4A9c8//wwAPPf3//77b9ettaccKwvzD10GgKeEIuvmZ4DMTVjZJM7XwOqhvQVF/uTfZIl///13+uuvv9Kff/6Z/vjjj/Tbb7/Z93qPy/8tfxc5mPu1SlPzvcVqiQMgoM2aNSu9/vrr6emnn0633npruuCCC9Ipp5ySjj/+eLvGjRuXjjrqqHTcccelc889N912223pxRdfTDNmzEi///673SdHMZ57Fwhgc8uUB8SKAPL9999PTz31lIG0/fbbpzXXXDOttNJKdq2wwgppueWWS8sss0z9WnrppdPyyy+fll12Wfu3lVde2a7VV1897bnnnunBBx9MX3/9tVm7d17Rchcoi5Vlfvrpp+nuu+9OY8eOTWuvvbaBCFhciy66qF1LLrmkAQl4vL/iiivWgQZUAOZ3arWaXfwN73GvzTbbLE2cODF9++23AyinkaPsC2C9bCkavJwSr1jnq6++mk4//fS0xhprGAAAByCLLLKIgTd06FC7hg0bZtbLcue6+eab0x133GGvF154YTrmmGPS0UcfnbbYYgv7XU3MUkstZfdaYoklzIoBGEqBIrxmZkxSEuL0vgBWg8uJc++leeWhABSAABRrk1XyPQDw/llnnZXuuusu49cffvjBJgIH9fPPP9sk4qSwdi7uyc/825dffpleeOGFdNlll6Xdd989rbrqqnXLHzJkiFEEk/H9998PmHyNn/uUKYyeUIGXSXzv+QwAWIqXX365PRwgLrbYYmZRfA+X4pQA5ccffzSPD5B6OCxKq0IOLifJvMqYOXNmeuyxx9JOO+1kls9nAfAqq6yS9ttvv/TNN98MGKNXEDG46BmwPkryy58HBNRXXnklbbXVVsaNiy++uF1YEpyKo/r444/rcskv0zLtKTnlI6sYXfHvWPJ1112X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" alt="politikmensch-Logo" class="h-9 w-9 rounded-full bg-white border border-neutral-200" />
+      <span class="font-bold text-lg text-neutral-900">politikmensch</span>
+    </a>
+    <nav id="nav-desktop" class="hidden md:flex items-center gap-1"></nav>
+    <button id="burger" class="md:hidden p-2 rounded-lg hover:bg-neutral-100" aria-label="Menü">
+      <span class="block w-5 h-0.5 bg-neutral-800 mb-1"></span>
+      <span class="block w-5 h-0.5 bg-neutral-800 mb-1"></span>
+      <span class="block w-5 h-0.5 bg-neutral-800"></span>
+    </button>
+  </div>
+  <nav id="nav-mobil" class="hidden md:hidden border-t border-neutral-100 bg-white px-4 py-3 space-y-1"></nav>
+</header>
+
+<main id="inhalt"></main>
+
+<footer class="border-t border-neutral-200 bg-white mt-4">
+  <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
+    <div class="flex items-center gap-2">
+      <span class="grid grid-cols-2 gap-[2px] w-4 h-4">
+        <span class="bg-amber-500 rounded-[2px]"></span><span class="bg-rose-500 rounded-[2px]"></span>
+        <span class="bg-sky-600 rounded-[2px]"></span><span class="bg-emerald-600 rounded-[2px]"></span>
+      </span>
+      <span>politikmensch · Modell politischer Grundtypen</span>
+    </div>
+    <div class="flex flex-wrap gap-4">
+      <a href="#impressum" class="hover:text-neutral-900">Impressum</a>
+      <a href="#datenschutz" class="hover:text-neutral-900">Datenschutz</a>
+      <a href="#kontakt" class="hover:text-neutral-900">Kontakt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ DATEN ============
+const TYPEN = [
+  { id:"einzelmensch", richtung:"Ich", bild:"einzel", name:"Einzelmenschtyp", kategorie:"Freiheit", farbe:"amber",
+    claim:"„Ich will gestalten, mich entfalten – ohne Bevormundung.“",
+    kurz:"Richtet sein politisches Denken am eigenen Subjekt und an anderen als Individuen aus. Jeder Mensch verfügt über einzigartige Potenziale, die es zu erschließen gilt.",
+    ausprägungen:[
+      ["Politische Freiheit (Individualismus)","Bürger:innen- und Persönlichkeitsrechte für ein selbstbestimmtes, unabhängiges Leben. Themen: Datenschutz, Vorratsdatenspeicherung, künstlerische Freiheit, Diversität von Lebensentwürfen."],
+      ["Materielle Freiheit (Libertarismus)","Unternehmerische und wirtschaftliche Möglichkeiten zum Erhalt und Aufbau materiellen Wohlstands. Themen: Privateigentum, Bürokratieabbau, freie Märkte, niedrige Unternehmenssteuern."]],
+    denker:"John Locke, Robert Nozick", parteien:"FDP (gemäßigt), PDV, dieBasis (extrem)",
+    totalitarismus:"In extremer Ausprägung formuliert die Ideologie zunehmend Leistungserwartungen an Menschen („Nutze deine Potenziale!“) und bekämpft alle, die nicht leistungsbereit sind – bis zur totalen Autarkiegesellschaft.",
+    parteiDetail:"Die FDP trägt als liberale Partei den Freiheitsbegriff bereits in ihrem Namen. Die PDV ist als extrem liberale Partei bereits libertär; durch den Vernunftbegriff im Namen weist sie totalitäre Tendenzen auf: Reklamiert eine Partei für sich Absolutheit wie Vernunft oder Wahrheit, widerspricht sie implizit einem politischen Meinungspluralismus. Die liberale Parteifamilie setzt sich für einen Staat ein, der sich möglichst wenig einmischt und die Bedingungen für die freie Entfaltung von Individuen und Unternehmen schafft. Bei der Analyse lassen sich zwei Strömungen unterscheiden: die personenbezogene (politische Freiheit, z. B. Datenschutz, Bürgerrechte, Diversität) und die güterbezogene Freiheit (materielle Freiheit, Wirtschaftsliberalismus)." },
+  { id:"mitmensch", richtung:"Du", bild:"mit", name:"Mitmenschtyp", kategorie:"Gleichheit", farbe:"rose",
+    claim:"„Alle sollen mitgenommen werden – Gerechtigkeit zählt.“",
+    kurz:"Richtet sein politisches Denken an den anderen Menschen in der Gesellschaft aus. Die Diskrepanz zwischen existenzieller Gleichheit und realer Ungleichheit ist sein Fokus.",
+    ausprägungen:[
+      ["Materielle Gleichheit (Sozialismus)","Angleichung materieller Güter durch Umverteilung. Der Staat soll Ungleichheit der Wirtschaft ausgleichen – ist zugleich aber selbst Hierarchie-Produzent."],
+      ["Politische Gleichheit (Anarchismus)","Angleichung von Macht und Einfluss. Da staatliche Strukturen zwangsläufig Hierarchien schaffen, findet dieser Flügel seinen Endzustand in der Hierarchielosigkeit."]],
+    denker:"Karl Marx, Friedrich Engels", parteien:"SPD, Die LINKE (gemäßigt), MLPD, DKP, SDG (extrem)",
+    totalitarismus:"Mit zunehmender Intensität wird ein radikaleres Gleichheitsverständnis verwirklicht – materiell bis zur absoluten Gütergleichheit, politisch bis zur totalen Hierarchiefreiheit: der Anarchie.",
+    parteiDetail:"Dem Mitmenschtyp können die sozialdemokratische, linke und sozialistische Parteifamilie zugeordnet werden – mit Blick auf ihr Streben nach Gleichheit unterscheiden sie sich graduell, nicht kategorisch. Die Gleichheit führt zu Kapitalismuskritik (Wirtschaft produziert Ungleichheit) und zu einer ambivalenten Haltung zum Staat: Er soll stark sein, um umzuverteilen (Wohlfahrtsstaat), ist aber zugleich selbst Ursache von Ungleichheit. Daher richtet sich die anarchistische Ausprägung gegen den Staat und das staatliche Gewaltmonopol. Parteien mit totalitären Tendenzen (MLPD, DKP, SDG) reklamieren die Wahrheit als Absolutheit und offenbaren ein antipolitisches Gesellschaftsverständnis." },
+  { id:"gruppe", richtung:"Wir", bild:"gruppe", name:"Gruppentyp", kategorie:"Sicherheit", farbe:"sky",
+    claim:"„Die Welt ist unsicher – wir brauchen Ordnung und Schutz.“",
+    kurz:"Richtet sein politisches Denken an der Gruppe und ihren verbindenden Merkmalen aus. Der Erhalt und das Fortbestehen der Gemeinschaft haben höchste Priorität.",
+    ausprägungen:[
+      ["Territoriale Gemeinschaft (körperliche Merkmale)","Nation, Ethnie, Herkunft: verbindende Merkmale, die über den Körper definiert werden. Zugehörigkeit durch Geburt und Abstammung."],
+      ["Ideelle Gemeinschaft (geistige Merkmale)","Religion, Weltanschauung, gemeinsame Ideen: verbindende Merkmale, die potenziell veränderbar sind und den Mitgliedern Orientierung geben."]],
+    denker:"Denken der Gruppe ist so alt wie die Menschheit", parteien:"CDU/CSU (gemäßigt), AfD (ausgeprägt), NPD (extrem)",
+    totalitarismus:"Mit zunehmender Intensität gewinnt die Gemeinschaft immer mehr Bedeutung (Nationalismus, Fundamentalismus): Das Sicherheitsstreben vor inneren und äußeren Feinden endet nie – andere Gemeinschaften sind dann am ungefährlichsten, wenn sie nicht existieren.",
+    parteiDetail:"In gemäßigter Form die CDU/CSU, in ausgeprägter bis extremer Form die AfD, in extremistischer Form die Republikaner und die NPD. Gemeinsam ist ihnen, Deutschland, die Deutschen oder die Nation ins Zentrum der Politik zu stellen – die CSU leitet ihre Gemeinschaft primär über die ‚Bayern‘ her. Bei CDU und CSU kommt das Christsein als zusätzliches Merkmal hinzu, wodurch sich körperliche und geistige Merkmale verbinden. Als gruppenorientierte Partei neuen Typs gilt VOLT, die den Gruppenbezug europäisch statt nationalistisch herleitet. Dem Typ zugeordnet sind die christdemokratische, konservative und rechtspopulistische Parteienfamilie. Das nationalistische Denken kann in Populismus übergehen, wenn der Gegensatz zwischen Volk und Elite betont wird." },
+  { id:"menschheit", richtung:"Alle", bild:"mensch", name:"Menschheitstyp", kategorie:"Existenz", farbe:"emerald",
+    claim:"„Wir müssen Verantwortung übernehmen – für uns und andere.“",
+    kurz:"Richtet sein politisches Denken an der Menschheit als Ganzes und an den Generationen aus. Seine zentrale politische Frage ist die der Existenz.",
+    ausprägungen:[
+      ["Generationen (Ökologie)","Intergenerationelle Gerechtigkeit und Nachhaltigkeit: Die Existenz künftig lebender Menschen soll gesichert werden. Ideengeschichtlich anschlussfähig an Hans Jonas."],
+      ["Heutige Menschheit (Anthropozentrismus)","„Eine Welt“: Die Existenz der heute lebenden Menschen steht im Fokus. Grenzen und staatliche Konstrukte sollen überwunden werden."]],
+    denker:"Hans Jonas, Eine-Welt-Ansätze", parteien:"Bündnis 90/Die Grünen, ÖDP (gemäßigt), ÖkoLinX (extrem)",
+    totalitarismus:"Im Extremismus wird künftigem Leben mehr Wert beigemessen als heutigem – bis die einzelne menschliche Existenz gegenüber der Menschheit bedeutungslos wird. Paradoxerweise kann die totale Ideologie zur Eliminierung der Menschen als Spezies streben: Wer nicht lebt, kann die Menschheit nicht gefährden.",
+    parteiDetail:"In gemäßigter Form Bündnis 90/Die Grünen und die ÖDP, in extremer Form die Ökologische Linke (ÖkoLinX), die eine ‚wahre ökologische Politik‘ propagiert und damit totalitäre Tendenzen aufweist. Die grüne Parteienfamilie behandelt im Kern das Verhältnis zwischen Mensch und Natur. Das Weltbild findet seinen Kern im Schutz der menschlichen Lebensgrundlage (Nachhaltigkeit, Eine Welt). Dass ökologische Parteien keine vollständige Ideologie entwickelten, lässt sich angesichts von Debatten um Circular Economy, Postwachstum und Gemeinwohlökonomie nicht halten." }
+];
+
+const THEORIE = [
+  { titel:"Was ist Politik?",
+    kern:"Politik ist nicht bloß ein System oder ein Herrschaftsverhältnis, sondern kann als das Zusammenleben und Miteinander-Handeln von Menschen verstanden werden.",
+    text:["Die politische Theoretikerin Hannah Arendt versteht Politik als einen Weltbereich und das Resultat des menschlichen Herstellens und Handelns: ein Bereich zwischen den Menschen, „in dem Menschen primär als Handelnde auftreten und menschlichen Angelegenheiten eine ihnen sonst nicht zukommende Dauerhaftigkeit verleihen“ (Arendt 2015: 14f). Ein einzelner Mensch kann nicht politisch handeln, er braucht andere Menschen dazu. Politik entsteht im Zwischen und etabliert sich als der Bezug.",
+      "Den Sinn von Politik als Miteinander-Handeln kann man im Zielbild einer guten Gesellschaft auffassen. Die zentrale Frage ist, wie die Menschen zusammenleben wollen. Die gute Gesellschaft ist nicht real, sondern ein Bild oder eine Geschichte in den Köpfen der Menschen. Gemeinsam ist diesen Vorstellungen lediglich, dass sie von einem Ist-Zustand (wie die Gesellschaft aktuell ist) auf einen Soll-Zustand (wie sie sein soll) abzielen. Zur Formulierung dieser Zustände nutzt der Mensch ein weltanschauliches System von Überzeugungen: die Ideologie."] },
+  { titel:"Was ist eine Ideologie?",
+    kern:"Zur Beschreibung einer guten Gesellschaft nutzen Menschen ihre weltanschaulichen Systeme von Überzeugungen, die wir als Ideologien bezeichnen.",
+    text:["Eine Ideologie ist zunächst nichts Schlimmes – auch wenn der Begriff im allgemeinen Sprachgebrauch negativ besetzt ist. Sie ist für den Menschen lebenswichtig, weil sie ihn überhaupt in die Lage versetzt, politisch zu denken. Ideologien sind Informationsverarbeitungsapparate, mit denen Menschen Ist- und Soll-Zustände formulieren und zueinander in Beziehung setzen.",
+      "Wir erzählen uns Geschichten (Narrative) und entwickeln große Bilder über die Welt (Big Pictures), wie sie scheint und wie sie sein sollte. Erst durch Ideologien als Wirklichkeitskonstruktionen ist der Mensch in der Lage, politisch zu denken: als Auseinandersetzung mit Ideologien in Bezug auf das Zusammenleben der Menschen. Daraus entstehen politische Interessen, wenn das Denken in Bezug zur eigenen Person gesetzt wird – der Zwischenraum ‚inter-esse‘.",
+      "Im Alltag wird „ideologisch“ meist mit Dogmatismus verbunden. Tatsächlich ist jedoch jeder politisch denkende Mensch ideologisch – die Ideologie ist nur unterschiedlich stark ausgeprägt: gemäßigt, extrem oder radikal. Die Ausprägung gibt Auskunft darüber, wie weit der Ist- vom Soll-Zustand entfernt ist."] },
+  { titel:"Was ist ein politischer Konflikt?",
+    kern:"Politische Konflikte müssen weniger als Ursache von Politik, sondern vielmehr als das Ergebnis fehlender politischer Aushandlung und Integration verstanden werden.",
+    text:["Die Politikwissenschaft betrachtet politische Konflikte meist als die Ursache von Politik. Der Grundtypen-Ansatz löst sich von diesem Politikverständnis: Politische Konflikte sind eine Folge unterschiedlicher Vorstellungen von der guten Gesellschaft, die aufeinandertreffen, ohne zuvor politisch ausgehandelt und integriert worden zu sein.",
+      "Konflikte sind also nicht per se da, sondern bilden sich erst im Laufe des politischen Prozesses, der sich je nach Situation konflikthafter oder konsensualer gestalten kann. Für die Analyse politischer Ideologien greift ein Blick auf Konfliktlinien oder Parteifamilien zu kurz – in den Blick genommen werden müssen die dahinterliegenden Annahmen über das Zusammenleben, die am Ende zu den Konflikten führen. Man sieht politische Ideologien nicht im Spektakel der Politik-Arena, sondern deutlich klarer in den Katakomben, in denen sich die Athleten auf den Kampf vorbereiten."] }
+];
+
+const ANSAETZE = [
+  { titel:"Links-Rechts-Ansatz", bild:"linksRechts", kurz:"Bestimmt politische Einstellungen nach horizontalen Richtungen – im Alltag etabliert, aber unbestimmt.",
+    text:["Um politische Einstellungen zu bestimmen, nutzen wir einfache Begriffe: Jemand ist links oder rechts, mitte-links, links-liberal, rechts-populistisch, rechts- oder linksextrem. Das Schema diente seit der Französischen Revolution der Abgrenzung widerstreitender Kräfte.",
+      "Heute werden links Parteien positioniert, die für gesellschaftlichen Wandel im Sinne von Emanzipation und Egalität eintreten, rechts solche, die Hierarchie, gewachsener Ordnung und Autorität nahe stehen (vgl. Decker 2018). Der Ansatz wirkt bis heute auf Alltag und Politikwissenschaft nach, auch wenn er dort als obsolet gilt und durch andere Ansätze ersetzt wurde."] },
+  { titel:"Konfliktlinien-Ansatz (Cleavage)", bild:"cleavage", kurz:"Positioniert Ideologien anhand zweier Großkonflikte des 19. und 20. Jahrhunderts – historisch gebunden.",
+    text:["Urväter des Konfliktlinien-Schemas sind Seymour Martin Lipset und Stein Rokkan, die Ende der 1960er Jahre zwei historische Großkonflikte identifizierten: den sozioökonomischen Verteilungskonflikt (Arbeit vs. Kapital, 19. Jahrhundert) mit den Polen Marktfreiheit und soziale Gerechtigkeit sowie den soziokulturellen Wertekonflikt (zweite Hälfte des 20. Jahrhunderts), in dem eine konservativ-autoritäre einer libertären Werthaltung gegenübersteht.",
+      "Die gegenwärtige Theoriebildung nutzt das Schema, um gesellschaftliche Entwicklungen zu erklären – etwa dass die soziokulturelle Konfliktlinie an Bedeutung gewonnen hat. Grundannahme bleibt, dass Politik zwangsläufig mit gesellschaftlichen Großkonflikten verbunden ist."] },
+  { titel:"Parteifamilien-Ansatz", bild:"familien", kurz:"Fasst Parteien anhand ihrer Ideologien zu Familien zusammen – beschreibt Parteien, aber nicht das Denken von Menschen.",
+    text:["Der Ansatz hat sich seit den 80er Jahren etabliert (von Beyme, Seiler). Parteien werden inhaltlich in Familien zusammengefasst, ideologische Nähe wird über Verwandtschaftsgrade beschrieben: Eine Partei gehört einer Familie an, kann aber mit Parteien anderer Familien ‚verwandt‘ sein.",
+      "Klaus von Beyme unterscheidet zehn europäische Parteifamilien (u. a. Liberalismus, Konservative, Arbeiterparteien, kommunistische Parteien, ökologische Bewegung); Jun und Höhne diskutieren acht große Familien und verweisen auf insgesamt 13 Familien Ende des 20. Jahrhunderts. Das Problem: Parteifamilien sind nicht einheitlich definiert und nicht trennscharf voneinander abgegrenzt."] }
+];
+
+const PRAXIS = [
+  { typ:"Einzelmensch", titel:"Freiheitsextremismus: „Querdenken“",
+    text:["Die Bewegung gegen Maßnahmen zur Eindämmung der Corona-Pandemie 2020/21 und die Partei dieBasis legen den Freiheitsbegriff negativ radikal aus („Freiheit von…“ statt „Freiheit zu…“) und stellen einen bürgerlichen Extremismus des einzelmenschbezogenen Grundtypen dar.",
+      "Die zentrale Kategorie ist Freiheit. Die radikale Ablehnung der Maßnahmen – Schutzmasken, Kontaktbeschränkungen, Schließungen – wird damit begründet, dass sie ungerechtfertigt und freiheitsberaubend seien („Corona-Diktatur“). Die Bewegung organisiert Ortsgruppen, Demonstrationen und Widersetzungsaktionen.",
+      "dieBasis setzt den Menschen als körperlich-seelisch-geistiges Wesen ins Zentrum. Ihre antipluralistische Haltung zeigt sich darin, dass sich die Partei nicht ideologisch verortet, sondern ihre Politik als „sachlich“ umschreibt. Die in der Öffentlichkeit diskutierte Vermischung mit rechtsgerichteten Gruppen liegt nicht an ideologischer Nähe – schließlich schützt gruppenbezogene Ideologie die eigene Gruppe, was den individualistischen Kern der Bewegung widerspricht."] },
+  { typ:"Gruppe", titel:"Gruppentotalitarismus: Colonia Dignidad",
+    text:["Eine deutsche Sekte wanderte 1961 nach Chile aus und gründete dort eine abgeschottete Siedlung, die in stark fortgeschrittenem Maße totalitär organisiert wurde.",
+      "Um persönliche Interessen im Keim zu ersticken, wurde persönliches Eigentum quasi abgeschafft, der Alltag vollständig mit Arbeiten und Gruppenritualen gefüllt und Frauen, Männer und Kinder voneinander getrennt. Mit Disziplinierungsmaßnahmen und Gewalt wurde ein sehr hohes Maß an Gruppenhomogenität gesichert.",
+      "Das System etablierte sich wegen dreier Voraussetzungen: eine totalitäre religiöse Ideologie mit einem Führer an der Spitze, starke Abgeschlossenheit und Homogenität nach außen sowie das Agieren im quasi rechtsfreien Raum durch massive Kollaboration mit der Pinochet-Diktatur. Colonia Dignidad ist ein Mikro-Beispiel gruppenbezogenen Totalitarismus."] },
+  { typ:"Menschheit", titel:"Existenzextremismus: „Inferno“ (Dan Brown)",
+    text:["Im Roman „Inferno“ (2013) zeigt der Biochemiker Bertrand Zobrist ein totalitäres menschheitsbezogenes Denken: Er möchte die Menschheit mit einem Krankheitserreger dezimieren, um das Problem der Überbevölkerung zu lösen.",
+      "Zobrist identifiziert in der Überbevölkerung das vermeintlich größte Problem der Menschheit und radikalisiert sich hinsichtlich ihres Überlebens. Seine Abwägung zwischen Individualinteressen (Menschen, die heute leben) und Kollektivinteressen (künftige Generationen) erfolgt radikal zugunsten der Menschheit. Sein Politikverständnis lässt keine anderen Perspektiven zu – es ist totalitär und führt zu Gewalt.",
+      "Ähnliche Züge finden sich in extremen Einstellungen zum Klimaschutz, wenn im Sinne des Klimaschutzes drastische Schritte zur Dezimierung der Weltbevölkerung vorgeschlagen werden: Der CO2-Verbrauch ließe sich schließlich durch die Anzahl der Verursacher:innen reduzieren."] }
+];
+
+const ZEITSTRAHL = [
+  ["Urzeit","Gruppenbezogenes Denken","So alt wie die Menschheit selbst: Gruppenbezogene Ideologien prägen Herden, Stämme und Familien, die Antike (civis romanus sum) und das Mittelalter. Der Wiener Kongress 1814 läutet die Epoche der Nationalstaaten ein.","bg-sky-600"],
+  ["1789","Einzelmenschbezogenes Denken","Die Französische Revolution löst feudale Ständestrukturen auf und etabliert aufklärerische Werte – die Perspektive auf den Einzelmenschen wird ideologisch gefestigt. Ohne diese Umbrüche wären liberale Theoretiker des 19. und 20. Jahrhunderts kaum zu denken.","bg-amber-500"],
+  ["1867","Mitmenschbezogenes Denken","Karl Marx (1818–1883) und die industrielle Revolution: Zusammen mit Friedrich Engels ist er der einflussreichste Theoretiker des Sozialismus; 1867 erscheint der erste Teil des „Kapital“.","bg-rose-500"],
+  ["1986","Menschheitsbezogenes Denken","Die Nuklearkatastrophe von Tschernobyl (26. April 1986) ist das erste Katastrophenereignis der Menschheitsgeschichte und verschiebt die Perspektive politischen Denkens vom Einzelmenschen, Mitmenschen und der Gruppe auf die Menschheit als Ganze.","bg-emerald-600"]
+];
+
+const SPIEL = [
+  ["Parteien und Parteiflügel",["Vier Parteien treten im Spiel mit- und gegeneinander an, die es in dieser Form real nicht gibt – die Einteilung leitet sich vom Modell der vier Grundtypen ab.",
+    "Die Partei der Freiheit (Einzelmenschtyp) hat die Flügel der Individualisten (politische Freiheit) und Libertaristen (materielle Freiheit). Die Partei der Gleichheit (Mitmenschtyp) teilt sich in Sozialisten (materielle Gleichheit) und Anarchisten (politische Gleichheit). Die Partei der Gemeinschaft (Gruppentyp) unterscheidet Nationalisten (körperliche Merkmale) und einen ideellen Flügel. Die Partei der Menschheit (Menschheitstyp) vertritt Strömungen der Nachhaltigkeit und des Anthropozentrismus."]],
+  ["Das politische System",["Das Spiel dauert eine Legislaturperiode und beginnt mit einer demokratischen Wahl, die die Stärke der vier Parteien im Parlament festlegt. Die Fraktionen besetzen das Parlament in der Brettmitte; an den vier Ecken zeigt sich der Rückhalt der einzelnen Parteien. Oben wird die Lage der Nation angezeigt, daneben steht das nationale Gesetzbuch.",
+    "Die Abläufe orientieren sich am Politikzyklus: Politikformulierung, Agenda-Setting, Politikimplementierung. Die Lage der Nation vereinfacht den Erfolg des Landes auf vier Bereiche: Sicherheit, Ökologie, Zusammenhalt und Ökonomie – jeweils das Handlungsfeld einer der vier Parteien. Die Gewaltenteilung realer Demokratien gibt es im Spiel nicht."]],
+  ["Gesetzesinitiativen",["Ziel des Spiels: möglichst viele eigene Gesetzesinitiativen durch das Parlament bringen, die Lage der Nation gut halten und Rückhalt in der eigenen Partei gewinnen.",
+    "Zur Auswahl der 100 Gesetzesinitiativen wurden die Fragen des Wahl-O-Maten zur Bundestagswahl 2017 und Europawahl 2019 (Bundeszentrale für politische Bildung) ausgewertet sowie Wahlprogramme durchgesehen und Gesetzesvorhaben von den Grundtypen plausibel hergeleitet. Haltungen der anderen Parteien wurden nicht an realen Parteien, sondern an plausiblen Annahmen vor dem Hintergrund des Modells festgelegt. Fehlerhafte Zuordnungen sind teils bewusst und dienen ausgeglichenen Gewinnchancen."]]
+];
+
+const F = {
+  amber:{bg:"bg-amber-500",text:"text-amber-700",border:"border-amber-300",soft:"bg-amber-50"},
+  rose:{bg:"bg-rose-500",text:"text-rose-700",border:"border-rose-300",soft:"bg-rose-50"},
+  sky:{bg:"bg-sky-600",text:"text-sky-700",border:"border-sky-300",soft:"bg-sky-50"},
+  emerald:{bg:"bg-emerald-600",text:"text-emerald-700",border:"border-emerald-300",soft:"bg-emerald-50"}
+};
+
+const NAV = [["start","Start"],["modell","Das Modell"],["parteien","Parteien"],["praxis","Praxis"],["angebote","Angebote"],["kontakt","Kontakt"]];
+
+
+
+
+
+// ============ SEITEN ============
+function seiteStart(){
+  const vier = TYPEN.map((t,i)=>`
+    <div class="rounded-2xl bg-white border border-neutral-200 p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+      <img src="${IMG["d"+(i+1)]}" alt="${t.richtung}" class="h-12 mx-auto mb-3 rounded-xl bg-white" />
+      <p class="font-bold text-2xl text-neutral-900">${t.richtung}</p>
+      <p class="text-sm text-neutral-500">${t.name}</p>
+      <p class="mt-2 text-xs font-semibold uppercase tracking-wider ${F[t.farbe].text}">${t.kategorie}</p>
+    </div>`).join("");
+  const karten = [["Das Modell","Einführung in die vier Grundtypen mit Blick auf Menschen, Parteien und innere Denkmuster – eingebettet in die politische Theorie.","modell"],
+    ["Angebote","Das Modell schult politisches Denken: spielerischer und visueller Transfer sowie Material für die politische Bildung.","angebote"],
+    ["Praxis","Mit Hilfe des Modells lassen sich politische Alltagsbegegnungen besser verstehen und aktuelle Diskussionen einordnen.","praxis"]]
+    .map(([t,d,z])=>`
+    <a href="#${z}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all">
+      <h3 class="font-bold text-lg text-neutral-900 mb-2">${t}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed mb-4">${d}</p>
+      <span class="text-sm font-medium text-neutral-900">→ ${t} ansehen</span>
+    </a>`).join("");
+  return `
+  <section class="bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28">
+      <p class="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-4">Modell politischer Grundtypen</p>
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">Rechts, links, konservativ, liberal – <span class="text-neutral-400">oder einfach: Ich, Du, Wir, Alle?</span></h1>
+      <p class="text-lg md:text-xl text-neutral-300 max-w-2xl leading-relaxed mb-10">Die üblichen Begriffe zur Unterscheidung politischer Einstellungen sind ungenau. Das Grundtypenmodell schlägt einen neuen Ansatz vor, der bei der Bestimmung, Unterscheidung und Erklärung politischer Einstellungen hilft.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#modell" class="bg-white text-neutral-900 font-semibold px-6 py-3 rounded-xl hover:bg-amber-400 transition-colors">Das Modell entdecken</a>
+        <a href="#parteien" class="border border-white/30 text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/10 transition-colors">Parteien im Modell</a>
+      </div>
+      <img src="${IMG.startseite}" alt="Menschen im politischen Dialog – Strichzeichnungen von Inga-Lill Kuhne" class="mt-10 max-w-md w-full rounded-2xl bg-white p-4 border border-white/20" />
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${vier}</div>
+    <p class="text-center text-neutral-500 mt-8 max-w-xl mx-auto text-sm leading-relaxed">Wenn wir Politik als das Miteinander-Handeln von Menschen verstehen, gibt es genau vier mögliche Richtungen des politischen Denkens: Ich, Du, Wir und Alle. Sie sind intuitiv nachvollziehbar, ganzheitlich angelegt und zeitlich ungebunden.</p>
+  </section>
+  <section class="max-w-6xl mx-auto px-4 pb-20 grid md:grid-cols-3 gap-6">${karten}</section>
+  <section class="border-t border-neutral-200 bg-white">
+    <div class="max-w-3xl mx-auto px-4 py-16 text-center">
+      <h2 class="text-2xl font-bold text-neutral-900 mb-4">Für wen ist das Modell?</h2>
+      <p class="text-neutral-600 leading-relaxed">Das Modell richtet sich an Forschende, Studierende, politische Stakeholder, Journalist:innen und politisch interessierte Bürger:innen. Haben Sie Fragen oder Anregungen? <a href="#kontakt" class="underline font-medium hover:text-neutral-900">Nehmen Sie gerne Kontakt auf.</a></p>
+    </div>
+  </section>`;
+}
+
+function seiteModell(){
+  const typKarten = TYPEN.map(t=>{const f=F[t.farbe];return `
+    <button onclick="openTyp('${t.id}')" class="group text-left rounded-2xl border ${f.border} ${f.soft} p-6 transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${f.text}"><span class="inline-block w-2 h-2 rounded-full ${f.bg}"></span>Denkrichtung: ${t.richtung}</span>
+        <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white ${f.bg}">${t.kategorie}</span>
+      </div>
+      <h3 class="text-xl font-bold text-neutral-900 mb-2">${t.name}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed mb-3">${t.kurz}</p>
+      <p class="text-sm italic text-neutral-700">${t.claim}</p>
+      <span class="inline-block mt-4 text-sm font-medium ${f.text} group-hover:underline">Mehr erfahren →</span>
+    </button>`;}).join("");
+  const theorie = THEORIE.map(a=>`
+    <button data-artikel="${escAttr(JSON.stringify(a))}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all artikel-btn">
+      <h3 class="font-semibold text-neutral-900 mb-2">${a.titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed">${a.kern}</p>
+      <span class="inline-block mt-3 text-sm font-medium text-neutral-900">→ Weiterlesen</span>
+    </button>`).join("");
+  const team = TYPEN.map(t=>`<tr class="border-b border-neutral-100 last:border-0"><td class="py-3 pr-4 font-semibold ${F[t.farbe].text}">${t.name}</td><td class="py-3 text-neutral-700 italic">${t.claim}</td></tr>`).join("");
+  const ansaetze = ANSAETZE.map(a=>`
+    <button data-artikel="${escAttr(JSON.stringify(a))}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all artikel-btn">
+      <img src="${IMG[a.bild]}" alt="${a.titel}" class="w-full h-36 object-contain mb-3 rounded-xl bg-neutral-50" />
+      <h3 class="font-semibold text-neutral-900 mb-2">${a.titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed">${a.kurz}</p>
+      <span class="inline-block mt-3 text-sm font-medium text-neutral-900">→ Weiterlesen</span>
+    </button>`).join("");
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Das Modell</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Vier Grundtypen bilden die möglichen Richtungen des politischen Denkens ab. Jeder Typ hat eine zentrale politische Kategorie, zwei Ausprägungen und tendiert in extremer Form zu einem totalitären Endzustand – der untersten Spitze der Ideologiepyramide.</p>
+    <div class="grid sm:grid-cols-2 gap-6 mb-16">${typKarten}</div>
+
+    <h2 class="text-2xl font-bold text-neutral-900 mb-3">Der Ideologiekreis</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Im Kreis laufen die vier Denkrichtungen zusammen: Die Innenwand zeigt die vier Grundtypen mit ihren zentralen Kategorien, die Außenwand die ideologischen Ausprägungen im Spektrum zwischen gemäßigt und extrem.</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-16 max-w-3xl">
+      <img src="${IMG.kreis}" alt="Der Ideologiekreis: Ideologien im Spektrum der vier Grundtypen" class="w-full rounded-xl" />
+    </div>
+
+    <h2 class="text-2xl font-bold text-neutral-900 mb-3">Theorie: Was ist Politik?</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Das Modell beruht auf einem grundlegenden Politikverständnis. Drei Fragen stehen im Zentrum:</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-16">${theorie}</div>
+
+    <h2 class="text-2xl font-bold text-neutral-900 mb-3">Das Innere Team</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Der Grundtypenansatz lässt sich ideal mit dem psychologischen Modell des „Inneren Teams“ von Friedemann Schulz von Thun kombinieren: Politische Haltungen sind selten einfach, sondern Ausdruck eines inneren Dialogs verschiedener Perspektiven.</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-6 mb-4">
+      <table class="w-full text-sm"><thead><tr class="text-left text-neutral-500 border-b border-neutral-200"><th class="py-2 pr-4 font-medium">Grundtyp</th><th class="py-2 font-medium">Die innere Stimme sagt zum Beispiel</th></tr></thead><tbody>${team}</tbody></table>
+    </div>
+    <blockquote class="text-center text-lg italic text-neutral-700 max-w-2xl mx-auto mb-16 px-4">„Niemand ist ‚nur konservativ‘ oder ‚nur progressiv‘. In uns wirken verschiedene Stimmen – manchmal im Einklang, manchmal im Konflikt.“</blockquote>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-16">
+      <img src="${IMG.mischpult}" alt="Politik als Mischpult der inneren Stimmen" class="w-full rounded-xl" />
+      <p class="text-sm text-neutral-500 mt-3 text-center">Politik als Mischpult: die Regler des Inneren Teams justieren. (Illustration: Inga-Lill Kuhne)</p>
+    </div>
+
+    <h2 class="text-2xl font-bold text-neutral-900 mb-3">Abgrenzung von bisherigen Ansätzen</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Das Grundtypenmodell ist eine Alternative zu bisherigen Ansätzen zur Unterscheidung politischer Meinungen. Die Vierteilung lässt sich auch aus anderen Kontexten herleiten – etwa Kants vier Urteilsformen: Qualität (Einzelmensch), Quantität (Menschheit), Relativität (Mitmensch), Modalität (Gruppe).</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-16">${ansaetze}</div>
+
+    <h2 class="text-2xl font-bold text-neutral-900 mb-3">Visualisierung: Die Ideologiepyramide</h2>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-6 md:p-8 mb-8 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="text-neutral-600 text-sm leading-relaxed mb-4">Die Pyramide ist umgedreht – man schaut von oben in sie als Trichter hinein. Die vier geneigten Seitenflächen stehen für jeweils einen Grundtypen, die Höhe entspricht der ideologischen Intensität (gemäßigt bis extrem). Unten, an der Spitze, liegt der Bereich des Totalitarismus: Alle Grundtypen tendieren in extremer Ausprägung zum totalitären Endzustand.</p>
+        <p class="text-neutral-600 text-sm leading-relaxed">Horizontal sind die Seitenflächen in die beiden Flügel (Strömungen) unterteilt, vertikal in die Intensität. So ergeben sich 16 Felder, in denen politische Einstellungen von Menschen und Parteien lokalisiert werden können.</p>
+      </div>
+      <img src="${IMG.pyramide3d}" alt="Die Ideologiepyramide mit den vier Seitenflächen und den zugeordneten Parteien" class="w-full rounded-xl border border-neutral-200" />
+    </div>
+  </div>`;
+}
+
+function seiteParteien(){
+  const sektionen = TYPEN.map(t=>{const f=F[t.farbe];return `
+    <div class="mb-6 rounded-2xl border ${f.border} ${f.soft} p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 class="text-lg font-bold ${f.text}">${t.name.replace("typ","partei")}n</h2>
+        <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white ${f.bg}">${t.kategorie}</span>
+      </div>
+      <p class="text-sm text-neutral-600 leading-relaxed mb-4">${t.parteiDetail}</p>
+      <button onclick="openTyp('${t.id}')" class="text-sm font-medium ${f.text} hover:underline">→ Zum ${t.name} im Detail</button>
+    </div>`;}).join("");
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Parteien im Modell</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Parteien sind komplex, thematisch breit und verfügen über Flügel – sie sind nicht in Reinform einem Grundtypen zuzuordnen. Der jeweilige Grundtyp zeigt den ideologischen Kern und die Art, wie eine Partei ideologisch „tickt“.</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-10 max-w-2xl">
+      <img src="${IMG.parteienLogos}" alt="Logos deutscher Parteien im Spektrum" class="w-full rounded-xl" />
+      <p class="text-sm text-neutral-500 mt-3 text-center">Ausschnitt des deutschen Parteienspektrums. (Illustration: Inga-Lill Kuhne)</p>
+    </div>
+    ${sektionen}
+    <div class="mt-10 space-y-4">
+      <h2 class="text-2xl font-bold text-neutral-900 mb-2">Hinweise zur Analyse</h2>
+      <details class="rounded-2xl bg-white border border-neutral-200 overflow-hidden">
+        <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>Warum Parteien nie in Reinform einem Typ entsprechen</span><span class="acc-icon text-neutral-400">＋</span></summary>
+        <div class="px-6 pb-6 text-sm text-neutral-600 leading-relaxed"><p>Da die Realität komplexer als jede Typologie ist, müssen bei realen politischen Ideologien der gemeinsame Kern, die Ausprägungen und Abweichungen, aber auch Vermischungen und Inkonsistenzen analysiert werden. Da jede zentrale Kategorie zwangsläufig graduell verstanden werden muss, wird Politik hinsichtlich ihres ideologischen Gehalts zu einer relativen Angelegenheit: Die vier Grundrichtungen wirken in einer bestimmten relationalen Intensität auf den politischen Prozess ein.</p></div>
+      </details>
+      <details class="rounded-2xl bg-white border border-neutral-200 overflow-hidden">
+        <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>Menschen, Parteien und widersprüchliche Zugehörigkeit</span><span class="acc-icon text-neutral-400">＋</span></summary>
+        <div class="px-6 pb-6 text-sm text-neutral-600 leading-relaxed space-y-3">
+          <p>Jeder Mensch strebt in einem gewissen Maße nach Freiheit, Gleichheit, Gemeinschaft und dem Schutz der Lebensgrundlage – kaum eine Partei würde eines dieser Ziele grundsätzlich ablehnen. Der Parteieintritt folgt zudem nicht unbedingt einer ideologisch konsistenten Logik, sondern hängt von Familie, Freunden, charismatischen Politiker:innen oder einer wichtigen Sachfrage ab.</p>
+          <p>Zudem gibt es immer wieder Mitglieder, bei denen Parteispitze erkennt, dass sie nicht „passen“ – sichtbar in Parteiausschlussverfahren oder Debatten darüber, wie bei Thilo Sarrazin (SPD), Boris Palmer (Grüne) oder Andreas Kalbitz (AfD).</p>
+        </div>
+      </details>
+    </div>
+  </div>`;
+}
+
+function seitePraxis(){
+  const karten = PRAXIS.map(p=>{
+    const t = TYPEN.find(x=>x.name.startsWith(p.typ)); const f=F[t.farbe];
+    return `<button data-artikel="${escAttr(JSON.stringify({titel:p.titel,untertitel:"Praxisbeispiel",text:p.text}))}" class="text-left rounded-2xl border ${f.border} ${f.soft} p-6 hover:shadow-md transition-shadow artikel-btn">
+      <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white ${f.bg} mb-3 inline-block">${p.typ}typ</span>
+      <h3 class="font-semibold text-neutral-900 mb-2">${p.titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed">${p.text[0]}</p>
+      <span class="inline-block mt-3 text-sm font-medium ${f.text}">→ Weiterlesen</span>
+    </button>`;}).join("");
+  const strahl = ZEITSTRAHL.map(([jahr,titel,text,farbe])=>`
+    <div class="relative">
+      <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 border-white ${farbe}"></span>
+      <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">${jahr}</p>
+      <h3 class="font-semibold text-neutral-900 mb-1">${titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed max-w-2xl">${text}</p>
+    </div>`).join("");
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Praxis</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Mit der Brille der Grundtypen können Personen und Parteien beschrieben, politische Ereignisse analysiert und extremistische Bewegungen unterschieden werden.</p>
+    <h2 class="text-2xl font-bold text-neutral-900 mb-4">Extremistische Entwicklungen</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed text-sm">Alle Grundtypen laufen mit zunehmender Intensität auf einen totalitären Endzustand hinaus. Die zentralen Kategorien – Freiheit, Gleichheit, Sicherheit, Existenz – werden in extremer Ausprägung radikalisiert. Drei Beispiele:</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-16">${karten}</div>
+    <h2 class="text-2xl font-bold text-neutral-900 mb-4">Die politische Ideologiegeschichte</h2>
+    <p class="text-neutral-600 max-w-2xl mb-8 leading-relaxed text-sm">Die vier Grundtypen decken das Spektrum des möglichen politisch-ideologischen Denkens ab. Historisch kann ihr Entstehen in Form von Meilensteinen verortet werden:</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-8 max-w-xl mx-auto">
+      <img src="${IMG.zeitstrahl}" alt="Zeitleiste der Ideologiegeschichte seit Menschheitsbeginn" class="w-full rounded-xl" />
+    </div>
+    <div class="relative pl-6 border-l-2 border-neutral-200 space-y-8 mb-8">${strahl}</div>
+    <div class="rounded-2xl bg-neutral-900 text-neutral-100 p-6 md:p-8">
+      <h2 class="font-bold text-lg mb-2">Alle Typen, eine Dynamik</h2>
+      <p class="text-sm text-neutral-300 leading-relaxed">Was die Extremismen der vier Typen verbindet: Sie lassen keine anderen Perspektiven zu und werden antipluralistisch. Das Modell macht diese Dynamiken vergleichbar – und zeigt, dass Extremismus nicht nur am einem Ende eines Links-Rechts-Schemas liegt, sondern in jeder Richtung des politischen Denkens entstehen kann.</p>
+    </div>
+  </div>`;
+}
+
+function seiteAngebote(){
+  const spiel = SPIEL.map(([titel,texte])=>`
+    <details class="rounded-2xl bg-white border border-neutral-200 overflow-hidden">
+      <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>${titel}</span><span class="acc-icon text-neutral-400">＋</span></summary>
+      <div class="px-6 pb-6 text-sm text-neutral-600 leading-relaxed space-y-3">${texte.map(t=>`<p>${t}</p>`).join("")}</div>
+    </details>`).join("");
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Angebote & Formate</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Das Modell schult politisches Denken und ermöglicht spielerischen sowie visuellen Transfer für die politische Bildung.</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-6 md:p-8 mb-10">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+        <div><h2 class="text-2xl font-bold text-neutral-900">Das Brettspiel „Politik“</h2><p class="text-sm text-neutral-500 mt-1">4 Spieler:innen · Alter 16–96 · ca. 2 Stunden</p></div>
+        <span class="text-[10px] font-bold px-3 py-1 rounded-full bg-amber-400 text-neutral-900 uppercase tracking-wide">In Entwicklung</span>
+      </div>
+      <p class="text-neutral-600 leading-relaxed mb-6">Im Gesellschaftsspiel „Politik“ treten Sie zu viert zugleich gegeneinander und gemeinsam an. Als Chef:in einer Partei müssen Sie Gesetze ins Parlament bringen und Mehrheiten organisieren. Das Abstimmungsverhalten entscheidet über den Rückhalt in Ihrer Partei und über den Zustand des gemeinsam regierten Landes – beides zu stärken ist das Ziel des Spiels und führt zu zahlreichen Konflikten.</p>
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <div class="rounded-2xl border border-neutral-200 bg-white p-3">
+          <img src="${IMG.spielbrett}" alt="Das Brettspiel „Politik“: Spielbrett mit Parlament in der Mitte und den vier Parteien an den Ecken" class="w-full rounded-xl" />
+          <p class="text-xs text-neutral-500 mt-2 text-center">Das Spielbrett: Parlament in der Mitte, die vier Parteien an den Ecken. (Illustration: Inga-Lill Kuhne)</p>
+        </div>
+        <div class="rounded-2xl border border-neutral-200 bg-white p-3">
+          <img src="${IMG.spiel}" alt="Klimaschutz als Beispiel einer Gesetzesinitiative im Brettspiel Politik" class="w-full rounded-xl" />
+          <p class="text-xs text-neutral-500 mt-2 text-center">Eine Gesetzesinitiative im Detail: Klimaschutz. (Illustration: Inga-Lill Kuhne)</p>
+        </div>
+      </div>
+      <div class="space-y-4">${spiel}</div>
+      <details class="mt-4 rounded-2xl bg-white border border-neutral-200 overflow-hidden">
+        <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>Die Regeln im Original (Stand: Mai 2021)</span><span class="acc-icon text-neutral-400">＋</span></summary>
+        <div class="px-6 pb-6"><img src="${IMG.regeln}" alt="Spielregeln Version 2.3" class="w-full rounded-xl border border-neutral-200" /></div>
+      </details>
+      <div class="mt-6 p-4 rounded-xl bg-neutral-900 text-neutral-200 text-sm leading-relaxed"><strong class="text-white">Zielgruppen:</strong> alle, die Freude an Strategiespielen haben und sich für Politik interessieren. Kein Vorwissen nötig. Das Spiel macht Spaß, regt zu politischen Gesprächen an und eignet sich für die politische Bildungsarbeit.</div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6"><h3 class="font-semibold text-neutral-900 mb-2">Workshops & politische Bildung</h3><p class="text-sm text-neutral-600 leading-relaxed">In Workshops können Teilnehmende ihre eigenen inneren Stimmen kennenlernen und politische Haltungen als innere Aushandlung verstehen – ohne Moralismus. Das Modell bietet einen niedrigschwelligen Zugang für Gespräche über politische Haltungen.</p></div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6"><h3 class="font-semibold text-neutral-900 mb-2">Dialog in Konflikten</h3><p class="text-sm text-neutral-600 leading-relaxed">Nicht der andere ist mein Feind – es ist sein inneres Team, das gerade eine andere Perspektive betont. Das Modell hilft, Ambivalenzen zu verstehen und Brücken zu bauen: Wer diese Prozesse kennt, kann besser zuhören, besser argumentieren und besser vermitteln.</p></div>
+    </div>
+  </div>`;
+}
+
+function seiteKontakt(){
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Kontakt</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Sie interessieren sich für politikmensch und das Modell politischer Grundtypen? Sie haben Fragen oder Anregungen zum Modell, zu den Visualisierungen oder zum Spiel? Dann nehmen Sie gerne Kontakt auf.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-4">politikmensch</h2>
+        <div class="space-y-1 text-neutral-600">
+          <p class="font-medium text-neutral-900">Martin Kuhne</p>
+          <p>Kölner Str. 265</p><p>40227 Düsseldorf</p><p>Deutschland</p>
+          <p><a href="mailto:politikmensch@posteo.de" class="text-amber-600 hover:underline font-medium">politikmensch@posteo.de</a></p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-4">Nachricht schreiben</h2>
+        <form action="mailto:politikmensch@posteo.de" method="post" enctype="text/plain" class="space-y-4">
+          <input class="w-full rounded-xl border border-neutral-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/20" placeholder="Ihr Name" />
+          <input class="w-full rounded-xl border border-neutral-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/20" placeholder="Ihre E-Mail" />
+          <textarea rows="4" class="w-full rounded-xl border border-neutral-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/20" placeholder="Ihre Nachricht …"></textarea>
+          <button type="submit" class="w-full bg-neutral-900 text-white font-semibold py-3 rounded-xl hover:bg-neutral-700 transition-colors">Nachricht senden</button>
+          <p class="text-xs text-neutral-400">Einfaches Formular – öffnet Ihr E-Mail-Programm mit der Nachricht an politikmensch@posteo.de.</p>
+        </form>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============ RECHTLICHES ============
+function seiteImpressum(){
+  return `
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-6">Impressum</h1>
+    <div class="space-y-6 text-sm text-neutral-700 leading-relaxed">
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-2">Angaben gemäß § 5 DDG</h2>
+        <p>Martin Kuhne<br/>Kölner Str. 265<br/>40227 Düsseldorf<br/>Deutschland</p>
+        <p class="mt-3">E-Mail: <a href="mailto:politikmensch@posteo.de" class="text-amber-600 hover:underline font-medium">politikmensch@posteo.de</a></p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-2">Redaktionell verantwortlich</h2>
+        <p>Martin Kuhne, Kölner Str. 265, 40227 Düsseldorf</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-2">Illustrationen</h2>
+        <p>Inga-Lill Kuhne (© Inga-Lill Kuhne, alle Rechte vorbehalten)</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-3">Haftung für Inhalte</h2>
+        <p class="mb-3">Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverstößen werden wir diese Inhalte umgehend entfernen.</p>
+        <h3 class="font-semibold text-neutral-900 mb-2">Haftung für Links</h3>
+        <p class="mb-3">Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Bei Bekanntwerden von Rechtsverstößen werden wir derartige Links umgehend entfernen.</p>
+        <h3 class="font-semibold text-neutral-900 mb-2">Urheberrecht</h3>
+        <p>Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet und Inhalte als solche gekennzeichnet.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function seiteDatenschutz(){
+  return `
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Datenschutzerklärung</h1>
+    <p class="text-sm text-neutral-500 mb-8">Stand: Dezember 2026</p>
+    <div class="space-y-6 text-sm text-neutral-700 leading-relaxed">
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-2">Einleitung</h2>
+        <p>Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, welche Arten Ihrer personenbezogenen Daten wir zu welchen Zwecken und in welchem Umfang verarbeiten. Die Datenschutzerklärung gilt für alle von uns durchgeführten Verarbeitungen personenbezogener Daten auf dieser Website.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-2">Verantwortlicher</h2>
+        <p>Martin Kuhne<br/>Kölner Str. 265<br/>40227 Düsseldorf<br/>E-Mail: politikmensch@posteo.de</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-3">Webhosting und Bereitstellung der Website</h2>
+        <p class="mb-3">Diese Website wird bei IONOS (IONOS SE, Elgendorfer Straße 57, 56470 Montabaur, Deutschland) über den Dienst „Deploy Now“ gehostet. Beim Aufruf der Website werden durch die IONOS-Server automatisch Informationen in sogenannten Serverlogdateien gespeichert, die Ihr Browser übermittelt. Dies sind:</p>
+        <ul class="list-disc pl-5 space-y-1 mb-3">
+          <li>Browsertyp und Browserversion</li>
+          <li>verwendetes Betriebssystem</li>
+          <li>Referrer-URL (zuvor besuchte Seite)</li>
+          <li>Hostname des zugreifenden Rechners</li>
+          <li>Uhrzeit der Serveranfrage</li>
+          <li>IP-Adresse (gekürzt bzw. anonymisiert)</li>
+        </ul>
+        <p>Diese Daten werden nicht mit anderen Datenquellen zusammengeführt. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 S. 1 lit. f DSGVO (berechtigtes Interesse an der sicheren und effizienten Bereitstellung der Website). Die Serverstandorte befinden sich in Rechenzentren in Deutschland bzw. der Europäischen Union.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-3">Einbindung externer Schriftressourcen (CSS-Framework)</h2>
+        <p>Zur einheitlichen Gestaltung der Website laden beim Seitenaufruf die Stylesheets des CSS-Frameworks Tailwind von einem Content-Delivery-Netzwerk (cdn.tailwindcss.com). Dabei wird Ihre IP-Adresse an den Betreiber des Netzwerks übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. f DSGVO (berechtigtes Interesse an einer attraktiven Darstellung der Website). Es werden darüber hinaus keine Tracking- oder Analyseverfahren eingesetzt: keine Cookies für Werbe- oder Statistik-Zwecke, keine Google Fonts, keine Social-Media-Plugins, keine Analyse-Tools.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-3">Kontaktaufnahme</h2>
+        <p>Wenn Sie uns per E-Mail oder über das Kontaktformular kontaktieren, werden Ihre Angaben (Name, E-Mail-Adresse, Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. b DSGVO (vorvertragliche/vertragliche Kommunikation) bzw. Art. 6 Abs. 1 S. 1 lit. f DSGVO. Die Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-3">Ihre Rechte</h2>
+        <p class="mb-3">Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
+        <ul class="list-disc pl-5 space-y-1 mb-3">
+          <li>Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO)</li>
+          <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
+          <li>Löschung Ihrer Daten (Art. 17 DSGVO)</li>
+          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+          <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+          <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+        </ul>
+        <p class="mb-3">Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+        <p>Sie können eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z. B. per E-Mail an politikmensch@posteo.de.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-neutral-200 p-6">
+        <h2 class="font-semibold text-neutral-900 mb-2">Änderung dieser Datenschutzerklärung</h2>
+        <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen umzusetzen. Es gilt die jeweils aktuelle Fassung auf dieser Seite.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============ MODALS ============
+function escAttr(s){ return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function overlaySchliessen(){ const o = document.getElementById("overlay"); if(o) o.remove(); }
+function openTyp(id){
+  const t = TYPEN.find(x=>x.id===id); if(!t) return; const f=F[t.farbe];
+  const html = `
+  <div class="overlay" id="overlay" onclick="if(event.target===this)overlaySchliessen()">
+    <div class="overlay-card">
+      <div class="${f.bg} text-white p-6 rounded-t-2xl flex items-start justify-between gap-4">
+        <div><p class="text-xs uppercase tracking-wider opacity-80">Denkrichtung: ${t.richtung}</p><h2 class="text-2xl font-bold">${t.name}</h2><p class="mt-1 text-sm opacity-90">Zentrale Kategorie: ${t.kategorie}</p></div>
+        <button onclick="overlaySchliessen()" class="shrink-0 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-lg leading-none" aria-label="Schließen">×</button>
+      </div>
+      <div class="p-6 space-y-6 text-neutral-700 leading-relaxed">
+        <p class="text-base">${t.kurz}</p>
+        <p class="italic text-neutral-600 border-l-4 border-neutral-300 pl-4">${t.claim}</p>
+        <img src="${IMG[t.bild]}" alt="Spektrum der ${t.richtung}-bezogenen Ideologien mit Parteiverortung" class="w-full rounded-xl border border-neutral-200" />
+        <div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Zwei Ausprägungen</h3>
+          <div class="space-y-3">${t.ausprägungen.map(function(a){return `
+            <div class="rounded-xl border ${f.border} ${f.soft} p-4"><p class="font-semibold text-sm ${f.text}">${a[0]}</p><p class="text-sm mt-1">${a[1]}</p></div>`;}).join("")}</div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-neutral-50 border border-neutral-200 p-4"><p class="font-semibold text-neutral-900 mb-1">Ideengeschichtliche Denker</p><p>${t.denker}</p></div>
+          <div class="rounded-xl bg-neutral-50 border border-neutral-200 p-4"><p class="font-semibold text-neutral-900 mb-1">Im deutschen Parteiensystem</p><p>${t.parteien}</p></div>
+        </div>
+        <div><h3 class="font-semibold text-neutral-900 mb-2">Der Typ in seiner Totalität</h3><p class="text-sm bg-neutral-900 text-neutral-100 rounded-xl p-4">${t.totalitarismus}</p></div>
+        <div><h3 class="font-semibold text-neutral-900 mb-2">Zugeordnete Parteien im Detail</h3><p class="text-sm">${t.parteiDetail}</p></div>
+      </div>
+    </div>
+  </div>`;
+  overlaySchliessen();
+  document.body.insertAdjacentHTML("beforeend", html);
+}
+function openArtikel(a){
+  const absatzHtml = a.text.map(function(t,i){return `<p class="${i===0?"text-base font-medium text-neutral-800":"text-sm"}">${t}</p>`;}).join("");
+  const html = `
+  <div class="overlay" id="overlay" onclick="if(event.target===this)overlaySchliessen()">
+    <div class="overlay-card">
+      <div class="bg-neutral-900 text-white p-6 rounded-t-2xl flex items-start justify-between gap-4">
+        <div>${a.untertitel?`<p class="text-xs uppercase tracking-wider opacity-70">${a.untertitel}</p>`:""}<h2 class="text-2xl font-bold">${a.titel}</h2></div>
+        <button onclick="overlaySchliessen()" class="shrink-0 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-lg leading-none" aria-label="Schließen">×</button>
+      </div>
+      <div class="p-6 space-y-4 text-neutral-700 leading-relaxed">${absatzHtml}</div>
+    </div>
+  </div>`;
+  overlaySchliessen();
+  document.body.insertAdjacentHTML("beforeend", html);
+}
+
+// ============ ROUTER ============
+function render(){
+  const hash = (location.hash || "#start").slice(1).split("?")[0];
+  const seiten = { start:seiteStart, modell:seiteModell, parteien:seiteParteien, praxis:seitePraxis, angebote:seiteAngebote, kontakt:seiteKontakt, impressum:seiteImpressum, datenschutz:seiteDatenschutz };
+  const fn = seiten[hash] || seiteStart;
+  overlaySchliessen();
+  document.getElementById("inhalt").innerHTML = fn();
+  [document.getElementById("nav-desktop"), document.getElementById("nav-mobil")].forEach(function(nav){
+    nav.innerHTML = NAV.map(function(n){
+      const klasse = nav.id==="nav-desktop" ? "px-3 py-2 rounded-lg" : "block w-full text-left px-3 py-2 rounded-lg";
+      return `<a href="#${n[0]}" class="${klasse} text-sm font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 ${n[0]===hash?"aktiv":""}">${n[1]}</a>`;
+    }).join("");
+  });
+  document.querySelectorAll(".artikel-btn").forEach(function(b){
+    b.addEventListener("click", function(){ openArtikel(JSON.parse(b.dataset.artikel)); });
+  });
+  window.scrollTo({top:0});
+}
+document.getElementById("burger").addEventListener("click", function(){
+  document.getElementById("nav-mobil").classList.toggle("hidden");
+});
+document.getElementById("nav-mobil").addEventListener("click", function(e){
+  if(e.target.tagName==="A") document.getElementById("nav-mobil").classList.add("hidden");
+});
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
