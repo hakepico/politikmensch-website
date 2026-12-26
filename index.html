@@ -82,7 +82,6 @@
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
-    --tracking-wide: 0.025em;
     --tracking-wider: 0.05em;
     --tracking-widest: 0.1em;
     --leading-tight: 1.25;
@@ -309,9 +308,6 @@
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
-  }
-  .mt-6 {
-    margin-top: calc(var(--spacing) * 6);
   }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
@@ -582,9 +578,6 @@
   .bg-amber-50 {
     background-color: var(--color-amber-50);
   }
-  .bg-amber-400 {
-    background-color: var(--color-amber-400);
-  }
   .bg-amber-500 {
     background-color: var(--color-amber-500);
   }
@@ -664,9 +657,6 @@
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
-  }
-  .p-3 {
-    padding: calc(var(--spacing) * 3);
   }
   .p-4 {
     padding: calc(var(--spacing) * 4);
@@ -793,10 +783,6 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
-  .tracking-wide {
-    --tw-tracking: var(--tracking-wide);
-    letter-spacing: var(--tracking-wide);
-  }
   .tracking-wider {
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
@@ -816,9 +802,6 @@
   }
   .text-neutral-100 {
     color: var(--color-neutral-100);
-  }
-  .text-neutral-200 {
-    color: var(--color-neutral-200);
   }
   .text-neutral-300 {
     color: var(--color-neutral-300);
@@ -1481,14 +1464,6 @@ const ZEITSTRAHL = [
   ["1986","Menschheitsbezogenes Denken","Die Nuklearkatastrophe von Tschernobyl (26. April 1986) macht wie kaum ein Ereignis zuvor deutlich, dass Gefahren die ganze Menschheit betreffen können, und verschiebt die Perspektive politischen Denkens vom Einzelmenschen, Mitmenschen und der Gruppe auf die Menschheit als Ganze.","bg-emerald-600"]
 ];
 
-const SPIEL = [
-  ["Parteien und Parteiflügel",["Vier Parteien treten im Spiel mit- und gegeneinander an, die es in dieser Form real nicht gibt – die Einteilung leitet sich vom Modell der vier Grundtypen ab.",
-    "Die Partei der Freiheit (Einzelmenschtyp) hat die Flügel der Individualist:innen (politische Freiheit) und Libertäre (materielle Freiheit). Die Partei der Gleichheit (Mitmenschtyp) teilt sich in Sozialist:innen (materielle Gleichheit) und Anarchist:innen (politische Gleichheit). Die Partei der Gemeinschaft (Gruppentyp) unterscheidet Nationalist:innen (körperliche Merkmale) und einen ideellen Flügel. Die Partei der Menschheit (Menschheitstyp) vertritt Strömungen der Nachhaltigkeit und des Anthropozentrismus."]],
-  ["Das politische System",["Das Spiel dauert eine Legislaturperiode und beginnt mit einer demokratischen Wahl, die die Stärke der vier Parteien im Parlament festlegt. Die Fraktionen besetzen das Parlament in der Brettmitte; an den vier Ecken zeigt sich der Rückhalt der einzelnen Parteien. Oben wird die Lage der Nation angezeigt, daneben steht das nationale Gesetzbuch.",
-    "Die Abläufe orientieren sich am Politikzyklus: Politikformulierung, Agenda-Setting, Politikimplementierung. Die Lage der Nation vereinfacht den Erfolg des Landes auf vier Bereiche: Sicherheit, Ökologie, Zusammenhalt und Ökonomie – jeweils das Handlungsfeld einer der vier Parteien. Die Gewaltenteilung realer Demokratien gibt es im Spiel nicht."]],
-  ["Gesetzesinitiativen",["Ziel des Spiels: möglichst viele eigene Gesetzesinitiativen durch das Parlament bringen, die Lage der Nation gut halten und Rückhalt in der eigenen Partei gewinnen.",
-    "Zur Auswahl der 100 Gesetzesinitiativen wurden die Fragen des Wahl-O-Maten zur Bundestagswahl 2017 und Europawahl 2019 (Bundeszentrale für politische Bildung) ausgewertet sowie Wahlprogramme durchgesehen und Gesetzesvorhaben von den Grundtypen plausibel hergeleitet. Haltungen der anderen Parteien wurden nicht an realen Parteien, sondern an plausiblen Annahmen vor dem Hintergrund des Modells festgelegt. Fehlerhafte Zuordnungen sind teils bewusst und dienen ausgeglichenen Gewinnchancen."]]
-];
 
 const F = {
   amber:{bg:"bg-amber-700",text:"text-amber-700",border:"border-amber-300",soft:"bg-amber-50"},
@@ -1497,7 +1472,7 @@ const F = {
   emerald:{bg:"bg-emerald-700",text:"text-emerald-700",border:"border-emerald-300",soft:"bg-emerald-50"}
 };
 
-const NAV = [["start","Start"],["modell","Das Modell"],["parteien","Parteien"],["praxis","Praxis"],["angebote","Angebote"],["kontakt","Kontakt"]];
+const NAV = [["modell","Modell"],["parteien","Parteien"],["perspektiven","Perspektiven"],["hintergrund","Hintergrund"],["kontakt","Kontakt"]];
 
 
 
@@ -1509,13 +1484,13 @@ function seiteStart(){
     <button type="button" onclick="openTyp('${t.id}')" class="block w-full rounded-2xl bg-white border border-neutral-200 p-6 text-center shadow-sm hover:shadow-md hover:border-neutral-400 transition-all">
       <img src="${IMG["d"+(i+1)]}" alt="" class="h-12 mx-auto mb-3 rounded-xl bg-white" />
       <p class="font-bold text-2xl text-neutral-900">${t.richtung}</p>
-      <p class="text-sm text-neutral-500">${t.name}</p>
+      <p class="text-lg font-semibold text-neutral-700">${t.name}</p>
       <p class="mt-2 text-xs font-semibold uppercase tracking-wider ${F[t.farbe].text}">${t.kategorie}</p>
       <span class="inline-block mt-3 text-sm font-medium ${F[t.farbe].text}">Mehr erfahren →</span>
     </button>`).join("");
-  const karten = [["Das Modell","Einführung in die vier Grundtypen mit Blick auf Menschen, Parteien und innere Denkmuster – eingebettet in die politische Theorie.","modell"],
-    ["Angebote","Das Modell schult politisches Denken: spielerischer und visueller Transfer sowie Material für die politische Bildung.","angebote"],
-    ["Praxis","Mit Hilfe des Modells lassen sich politische Alltagsbegegnungen besser verstehen und aktuelle Diskussionen einordnen.","praxis"]]
+  const karten = [["Das Modell","Die vier Grundtypen, die Ideologiepyramide und der Ideologiekreis.","modell"],
+    ["Parteien","Wie sich konkrete Parteien mit dem Grundtypenmodell beschreiben lassen.","parteien"],
+    ["Perspektiven","Extremismus, Ideengeschichte und das Innere Team.","perspektiven"]]
     .map(([t,d,z])=>`
     <a href="#${z}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all">
       <h3 class="font-bold text-lg text-neutral-900 mb-2">${t}</h3>
@@ -1527,7 +1502,7 @@ function seiteStart(){
     <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-3 gap-10 items-center">
       <div class="md:col-span-2">
       <p class="text-amber-400 text-sm font-semibold uppercase tracking-widest mb-4">Modell politischer Grundtypen</p>
-      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">Rechts, links, konservativ, liberal – <span class="text-neutral-400">oder einfach: Ich, Du, Wir, Alle?</span></h1>
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">Rechts, links, konservativ, liberal – <span class="text-neutral-400">oder geht es um Ich, Du, Wir und Alle?</span></h1>
       <p class="text-lg md:text-xl text-neutral-300 max-w-2xl leading-relaxed mb-10">Die üblichen Begriffe zur Unterscheidung politischer Einstellungen sind ungenau. Das Grundtypenmodell schlägt einen neuen Ansatz vor, der bei der Bestimmung, Unterscheidung und Erklärung politischer Einstellungen hilft.</p>
       <div class="flex flex-wrap gap-4">
         <a href="#modell" class="bg-white text-neutral-900 font-semibold px-6 py-3 rounded-xl hover:bg-amber-400 transition-colors">Das Modell entdecken</a>
@@ -1568,20 +1543,6 @@ function seiteModell(){
       <p class="text-sm italic text-neutral-700">${t.claim}</p>
       <span class="inline-block mt-4 text-sm font-medium ${f.text} group-hover:underline">Mehr erfahren →</span>
     </button>`;}).join("");
-  const theorie = THEORIE.map(a=>`
-    <button data-artikel="${escAttr(JSON.stringify(a))}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all artikel-btn">
-      <h3 class="font-semibold text-neutral-900 mb-2">${a.titel}</h3>
-      <p class="text-sm text-neutral-600 leading-relaxed">${a.kern}</p>
-      <span class="inline-block mt-3 text-sm font-medium text-neutral-900">→ Weiterlesen</span>
-    </button>`).join("");
-  const team = TYPEN.map(t=>`<tr class="border-b border-neutral-100 last:border-0"><td class="py-3 pr-4 font-semibold ${F[t.farbe].text}">${t.name}</td><td class="py-3 text-neutral-700 italic">${t.claim}</td></tr>`).join("");
-  const ansaetze = ANSAETZE.map(a=>`
-    <button data-artikel="${escAttr(JSON.stringify(a))}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all artikel-btn">
-      <img src="${IMG[a.bild]}" alt="${a.alt}" class="w-full h-36 object-contain mb-3 rounded-xl bg-neutral-50" />
-      <h3 class="font-semibold text-neutral-900 mb-2">${a.titel}</h3>
-      <p class="text-sm text-neutral-600 leading-relaxed">${a.kurz}</p>
-      <span class="inline-block mt-3 text-sm font-medium text-neutral-900">→ Weiterlesen</span>
-    </button>`).join("");
   return `
   <div class="max-w-6xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold text-neutral-900 mb-3">Das Modell</h1>
@@ -1590,9 +1551,6 @@ function seiteModell(){
       <button type="button" onclick="springe('m-typen')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Grundtypen</button>
       <button type="button" onclick="springe('m-pyramide')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Pyramide</button>
       <button type="button" onclick="springe('m-kreis')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Ideologiekreis</button>
-      <button type="button" onclick="springe('m-theorie')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Theorie</button>
-      <button type="button" onclick="springe('m-team')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Inneres Team</button>
-      <button type="button" onclick="springe('m-vergleich')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Vergleich</button>
     </nav>
     <div id="m-typen" tabindex="-1" class="grid sm:grid-cols-2 gap-6 mb-16">${typKarten}</div>
 
@@ -1602,19 +1560,64 @@ function seiteModell(){
         <p class="text-neutral-600 text-sm leading-relaxed mb-4">Die Pyramide ist umgedreht – man schaut von oben in sie als Trichter hinein. Die vier geneigten Seitenflächen stehen für jeweils einen Grundtyp, die Höhe entspricht der ideologischen Intensität (gemäßigt bis extrem). Unten, an der Spitze, liegt der Bereich des Totalitarismus: Alle Grundtypen tendieren in extremer Ausprägung zum totalitären Endzustand.</p>
         <p class="text-neutral-600 text-sm leading-relaxed">Horizontal sind die Seitenflächen in die beiden Flügel (Strömungen) unterteilt, vertikal in die Intensität. So ergeben sich 16 Felder, in denen politische Einstellungen von Menschen und Parteien lokalisiert werden können.</p>
       </div>
-      <div><button type="button" class="zoom block w-full cursor-zoom-in"><span class="sr-only">Grafik vergrößern: </span><img src="${IMG.pyramide3d}" alt="Die Ideologiepyramide mit den vier Seitenflächen und den zugeordneten Parteien" class="w-full rounded-xl border border-neutral-200" /></button><p class="text-xs text-neutral-500 mt-1 text-center">Zum Vergrößern antippen</p></div>
+      <div><button type="button" class="zoom block w-full cursor-zoom-in"><span class="sr-only">Grafik vergrößern: </span><img src="${IMG.spielbrett}" alt="Die Ideologiepyramide als Zeichnung: eine von oben geöffnete, umgedrehte Pyramide mit den vier Grundtypen an den Seiten" class="w-full rounded-xl border border-neutral-200" /></button><p class="text-xs text-neutral-500 mt-1 text-center">Zum Vergrößern antippen</p></div>
     </div>
 
     <h2 id="m-kreis" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-3">Der Ideologiekreis</h2>
     <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Im Kreis laufen die vier Denkrichtungen zusammen: Die Innenwand zeigt die vier Grundtypen mit ihren zentralen Kategorien, die Außenwand die ideologischen Ausprägungen im Spektrum zwischen gemäßigt und extrem.</p>
-    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-16 max-w-3xl">
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-8 max-w-3xl">
       <div><button type="button" class="zoom block w-full cursor-zoom-in"><span class="sr-only">Grafik vergrößern: </span><img src="${IMG.kreis}" alt="Der Ideologiekreis: Ideologien im Spektrum der vier Grundtypen" class="w-full rounded-xl" /></button><p class="text-xs text-neutral-500 mt-1 text-center">Zum Vergrößern antippen</p></div>
       <p class="text-sm text-neutral-600 mt-3 text-center">In der Grafik steht „Gemeinschaft“ für die Kategorie Sicherheit und „Globale Existenz“ für die Ausprägung Heutige Menschheit.</p>
     </div>
+    <h3 class="text-xl font-bold text-neutral-900 mb-2">Beispiel: Klimaschutz</h3>
+    <p class="text-neutral-600 max-w-2xl mb-4 leading-relaxed">Dasselbe politische Ziel lässt sich aus jeder Richtung des Ideologiekreises anders begründen.</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-16 max-w-3xl">
+      <div><button type="button" class="zoom block w-full cursor-zoom-in"><span class="sr-only">Grafik vergrößern: </span><img src="${IMG.spiel}" alt="Ideologiekreis am Beispiel Klimaschutz: Jede Denkrichtung nennt eine eigene Begründung" class="w-full rounded-xl" /></button><p class="text-xs text-neutral-500 mt-1 text-center">Zum Vergrößern antippen</p></div>
+      <p class="text-sm text-neutral-500 mt-3 text-center">Klimaschutz im Ideologiekreis. (Illustration: Inga-Lill Kuhne)</p>
+    </div>
+  </div>`;
+}
 
-    <h2 id="m-theorie" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-3">Theoretische Grundlagen</h2>
-    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Das Modell beruht auf einem grundlegenden Politikverständnis. Drei Fragen stehen im Zentrum:</p>
-    <div class="grid md:grid-cols-3 gap-4 mb-16">${theorie}</div>
+function seitePerspektiven(){
+  const karten = PRAXIS.map(p=>{
+    const t = TYPEN.find(x=>x.name.startsWith(p.typ)); const f=F[t.farbe];
+    return `<button data-artikel="${escAttr(JSON.stringify({titel:p.titel,untertitel:"Praxisbeispiel",text:p.text}))}" class="text-left rounded-2xl border ${f.border} ${f.soft} p-6 hover:shadow-md transition-shadow artikel-btn">
+      <span class="text-xs font-bold px-2 py-1 rounded-full text-white ${f.bg} mb-3 inline-block">${p.typ}typ</span>
+      <h3 class="font-semibold text-neutral-900 mb-2">${p.titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed">${p.text[0]}</p>
+      <span class="inline-block mt-3 text-sm font-medium ${f.text}">→ Weiterlesen</span>
+    </button>`;}).join("");
+  const strahl = ZEITSTRAHL.map(([jahr,titel,text,farbe])=>`
+    <div class="relative">
+      <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 border-white ${farbe}"></span>
+      <p class="text-xs font-bold uppercase tracking-wider text-neutral-500">${jahr}</p>
+      <h3 class="font-semibold text-neutral-900 mb-1">${titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed max-w-2xl">${text}</p>
+    </div>`).join("");
+  const team = TYPEN.map(t=>`<tr class="border-b border-neutral-100 last:border-0"><td class="py-3 pr-4 font-semibold ${F[t.farbe].text}">${t.name}</td><td class="py-3 text-neutral-700 italic">${t.claim}</td></tr>`).join("");
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Perspektiven</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Mit der Brille der Grundtypen lassen sich extremistische Entwicklungen, die Geschichte politischer Ideen und die eigenen inneren Stimmen betrachten.</p>
+    <nav aria-label="Abschnitte dieser Seite" class="flex flex-wrap gap-2 mb-8">
+      <button type="button" onclick="springe('m-extrem')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Extremismus</button>
+      <button type="button" onclick="springe('m-ideen')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Ideengeschichte</button>
+      <button type="button" onclick="springe('m-team')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Inneres Team</button>
+    </nav>
+    <h2 id="m-extrem" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-4">Extremistische Entwicklungen</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed text-sm">Alle Grundtypen laufen mit zunehmender Intensität auf einen totalitären Endzustand hinaus. Die zentralen Kategorien – Freiheit, Gleichheit, Sicherheit, Existenz – werden in extremer Ausprägung radikalisiert. Drei Beispiele:</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-4">${karten}</div>
+    <div class="rounded-2xl bg-neutral-900 text-neutral-100 p-6 md:p-8 mb-16">
+      <h2 class="font-bold text-lg mb-2">Alle Typen, eine Dynamik</h2>
+      <p class="text-sm text-neutral-300 leading-relaxed">Was die Extremismen der vier Typen verbindet: Sie lassen keine anderen Perspektiven zu und werden antipluralistisch. Das Modell macht diese Dynamiken vergleichbar – und zeigt, dass Extremismus nicht nur an einem Ende eines Links-Rechts-Schemas liegt, sondern in jeder Richtung des politischen Denkens entstehen kann.</p>
+    </div>
+
+    <h2 id="m-ideen" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-4">Die politische Ideologiegeschichte</h2>
+    <p class="text-neutral-600 max-w-2xl mb-8 leading-relaxed text-sm">Die vier Grundtypen decken das Spektrum des möglichen politisch-ideologischen Denkens ab. Historisch kann ihr Entstehen in Form von Meilensteinen verortet werden:</p>
+    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-8 max-w-xl mx-auto">
+      <img src="${IMG.zeitstrahl}" alt="Zeitleiste der Ideologiegeschichte seit Menschheitsbeginn" class="w-full rounded-xl" />
+    </div>
+    <div class="relative pl-6 border-l-2 border-neutral-200 space-y-8 mb-16">${strahl}</div>
 
     <h2 id="m-team" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-3">Das Innere Team</h2>
     <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Der Grundtypenansatz lässt sich ideal mit dem psychologischen Modell des „Inneren Teams“ von Friedemann Schulz von Thun kombinieren: Politische Haltungen sind selten einfach, sondern Ausdruck eines inneren Dialogs verschiedener Perspektiven.</p>
@@ -1626,10 +1629,51 @@ function seiteModell(){
       <img src="${IMG.mischpult}" alt="Politik als Mischpult der inneren Stimmen" class="w-full rounded-xl" />
       <p class="text-sm text-neutral-500 mt-3 text-center">Politik als Mischpult: die Regler des Inneren Teams justieren. (Illustration: Inga-Lill Kuhne)</p>
     </div>
+  </div>`;
+}
+
+function seiteHintergrund(){
+  const theorie = THEORIE.map(a=>`
+    <button data-artikel="${escAttr(JSON.stringify(a))}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all artikel-btn">
+      <h3 class="font-semibold text-neutral-900 mb-2">${a.titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed">${a.kern}</p>
+      <span class="inline-block mt-3 text-sm font-medium text-neutral-900">→ Weiterlesen</span>
+    </button>`).join("");
+  const ansaetze = ANSAETZE.map(a=>`
+    <button data-artikel="${escAttr(JSON.stringify(a))}" class="text-left rounded-2xl bg-white border border-neutral-200 p-6 hover:border-neutral-400 hover:shadow-md transition-all artikel-btn">
+      <img src="${IMG[a.bild]}" alt="${a.alt}" class="w-full h-36 object-contain mb-3 rounded-xl bg-neutral-50" />
+      <h3 class="font-semibold text-neutral-900 mb-2">${a.titel}</h3>
+      <p class="text-sm text-neutral-600 leading-relaxed">${a.kurz}</p>
+      <span class="inline-block mt-3 text-sm font-medium text-neutral-900">→ Weiterlesen</span>
+    </button>`).join("");
+  return `
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Hintergrund</h1>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Worauf das Grundtypenmodell beruht und wie es sich von anderen Ansätzen unterscheidet.</p>
+    <nav aria-label="Abschnitte dieser Seite" class="flex flex-wrap gap-2 mb-8">
+      <button type="button" onclick="springe('m-theorie')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Theorie</button>
+      <button type="button" onclick="springe('m-vergleich')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Andere Ansätze</button>
+      <button type="button" onclick="springe('m-literatur')" class="px-3 py-2 rounded-full border border-neutral-300 bg-white text-sm font-medium hover:border-neutral-500">Literatur</button>
+    </nav>
+    <h2 id="m-theorie" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-3">Theoretische Grundlagen</h2>
+    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Das Modell beruht auf einem grundlegenden Politikverständnis. Drei Fragen stehen im Zentrum:</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-16">${theorie}</div>
 
     <h2 id="m-vergleich" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-3">Abgrenzung von bisherigen Ansätzen</h2>
     <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed">Das Grundtypenmodell ist eine Alternative zu bisherigen Ansätzen zur Unterscheidung politischer Meinungen. Die Vierteilung lässt sich auch aus anderen Kontexten herleiten – etwa Kants vier Urteilsformen: Qualität (Einzelmensch), Quantität (Menschheit), Relation (Mitmensch), Modalität (Gruppe).</p>
     <div class="grid md:grid-cols-3 gap-4 mb-16">${ansaetze}</div>
+
+    <h2 id="m-literatur" tabindex="-1" class="text-2xl font-bold text-neutral-900 mb-3">Literatur</h2>
+    <details class="rounded-2xl bg-white border border-neutral-200 overflow-hidden">
+        <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>Literatur (Auswahl)</span><span class="acc-icon text-neutral-500">＋</span></summary>
+        <ul class="px-6 pb-6 text-sm text-neutral-600 leading-relaxed space-y-3">
+          <li>Beyme, Klaus von (1982): Parteien in westlichen Demokratien, München.</li>
+          <li>Decker, Frank und Lewandowsky, Marcel (2012): Die rechtspopulistische Parteienfamilie, in: Jun, Uwe und Höhne, Benjamin: Parteienfamilien. Identitätsbestimmend oder nur noch Etikett?, S. 270–283.</li>
+          <li>Liedhegener, Antonius und Oppelland, Torsten (2012): Die christdemokratische Parteifamilie, in: Jun, Uwe und Höhne, Benjamin: Parteienfamilien. Identitätsbestimmend oder nur noch Etikett?, S. 101–131.</li>
+          <li>Lucardie, Paul (2018): Zur Typologie der politischen Parteien, in: Decker, Frank und Neu, Viola (Hrsg.): Handbuch der politischen Parteien, Wiesbaden, S. 41–56.</li>
+          <li>Miliopoulos, Lazaros (2012): Die konservative Parteienfamilie im Kontext der europäischen Integration, in: Jun, Uwe und Höhne, Benjamin: Parteienfamilien. Identitätsbestimmend oder nur noch Etikett?, S. 132–156.</li>
+        </ul>
+      </details>
   </div>`;
 }
 
@@ -1660,10 +1704,6 @@ function seiteParteien(){
     <h1 class="text-3xl font-bold text-neutral-900 mb-3">Parteien im Modell</h1>
     <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Parteien sind komplex, thematisch breit und verfügen über Flügel – sie sind nicht in Reinform einem Grundtyp zuzuordnen. Der jeweilige Grundtyp zeigt den ideologischen Kern und die Art, wie eine Partei ideologisch „tickt“.</p>
     <div class="rounded-2xl bg-white border border-neutral-200 p-4 mb-10 max-w-2xl text-sm text-neutral-600 leading-relaxed"><strong class="text-neutral-900">So ist die Einordnung zu lesen:</strong> Sie ist eine Einschätzung im Rahmen des Grundtypenmodells, keine amtliche Bewertung. Je stärker eine Partei ihre zentrale Kategorie absolut setzt und andere Perspektiven ausschließt, desto extremer wird sie eingeordnet. Stand: Dezember 2026. Die Auswahl ist nicht vollständig.</div>
-    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-10 max-w-2xl">
-      <img src="${IMG.parteienLogos}" alt="Logos von SPD, Die Linke, FDP, CSU, Piratenpartei, AfD, CDU und Bündnis 90/Die Grünen" class="w-full rounded-xl" />
-      <p class="text-sm text-neutral-500 mt-3 text-center">Ausschnitt des deutschen Parteienspektrums. (Illustration: Inga-Lill Kuhne)</p>
-    </div>
     ${sektionen}
     <div class="mt-10 space-y-4">
       <h2 class="text-2xl font-bold text-neutral-900 mb-2">Hinweise zur Analyse</h2>
@@ -1678,101 +1718,17 @@ function seiteParteien(){
           <p>Zudem gibt es immer wieder Mitglieder, bei denen die Parteispitze erkennt, dass sie nicht „passen“ – sichtbar in Parteiausschlussverfahren oder Debatten darüber, wie bei Thilo Sarrazin (damals SPD), Boris Palmer (damals Grüne) oder Andreas Kalbitz (damals AfD).</p>
         </div>
       </details>
-      <details class="rounded-2xl bg-white border border-neutral-200 overflow-hidden">
-        <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>Literatur (Auswahl)</span><span class="acc-icon text-neutral-500">＋</span></summary>
-        <ul class="px-6 pb-6 text-sm text-neutral-600 leading-relaxed space-y-3">
-          <li>Beyme, Klaus von (1982): Parteien in westlichen Demokratien, München.</li>
-          <li>Decker, Frank und Lewandowsky, Marcel (2012): Die rechtspopulistische Parteienfamilie, in: Jun, Uwe und Höhne, Benjamin: Parteienfamilien. Identitätsbestimmend oder nur noch Etikett?, S. 270–283.</li>
-          <li>Liedhegener, Antonius und Oppelland, Torsten (2012): Die christdemokratische Parteifamilie, in: Jun, Uwe und Höhne, Benjamin: Parteienfamilien. Identitätsbestimmend oder nur noch Etikett?, S. 101–131.</li>
-          <li>Lucardie, Paul (2018): Zur Typologie der politischen Parteien, in: Decker, Frank und Neu, Viola (Hrsg.): Handbuch der politischen Parteien, Wiesbaden, S. 41–56.</li>
-          <li>Miliopoulos, Lazaros (2012): Die konservative Parteienfamilie im Kontext der europäischen Integration, in: Jun, Uwe und Höhne, Benjamin: Parteienfamilien. Identitätsbestimmend oder nur noch Etikett?, S. 132–156.</li>
-        </ul>
-      </details>
     </div>
   </div>`;
 }
 
-function seitePraxis(){
-  const karten = PRAXIS.map(p=>{
-    const t = TYPEN.find(x=>x.name.startsWith(p.typ)); const f=F[t.farbe];
-    return `<button data-artikel="${escAttr(JSON.stringify({titel:p.titel,untertitel:"Praxisbeispiel",text:p.text}))}" class="text-left rounded-2xl border ${f.border} ${f.soft} p-6 hover:shadow-md transition-shadow artikel-btn">
-      <span class="text-xs font-bold px-2 py-1 rounded-full text-white ${f.bg} mb-3 inline-block">${p.typ}typ</span>
-      <h3 class="font-semibold text-neutral-900 mb-2">${p.titel}</h3>
-      <p class="text-sm text-neutral-600 leading-relaxed">${p.text[0]}</p>
-      <span class="inline-block mt-3 text-sm font-medium ${f.text}">→ Weiterlesen</span>
-    </button>`;}).join("");
-  const strahl = ZEITSTRAHL.map(([jahr,titel,text,farbe])=>`
-    <div class="relative">
-      <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 border-white ${farbe}"></span>
-      <p class="text-xs font-bold uppercase tracking-wider text-neutral-500">${jahr}</p>
-      <h3 class="font-semibold text-neutral-900 mb-1">${titel}</h3>
-      <p class="text-sm text-neutral-600 leading-relaxed max-w-2xl">${text}</p>
-    </div>`).join("");
-  return `
-  <div class="max-w-6xl mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Praxis</h1>
-    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Mit der Brille der Grundtypen können Personen und Parteien beschrieben, politische Ereignisse analysiert und extremistische Bewegungen unterschieden werden.</p>
-    <h2 class="text-2xl font-bold text-neutral-900 mb-4">Extremistische Entwicklungen</h2>
-    <p class="text-neutral-600 max-w-2xl mb-6 leading-relaxed text-sm">Alle Grundtypen laufen mit zunehmender Intensität auf einen totalitären Endzustand hinaus. Die zentralen Kategorien – Freiheit, Gleichheit, Sicherheit, Existenz – werden in extremer Ausprägung radikalisiert. Drei Beispiele:</p>
-    <div class="grid md:grid-cols-3 gap-4 mb-16">${karten}</div>
-    <h2 class="text-2xl font-bold text-neutral-900 mb-4">Die politische Ideologiegeschichte</h2>
-    <p class="text-neutral-600 max-w-2xl mb-8 leading-relaxed text-sm">Die vier Grundtypen decken das Spektrum des möglichen politisch-ideologischen Denkens ab. Historisch kann ihr Entstehen in Form von Meilensteinen verortet werden:</p>
-    <div class="rounded-2xl bg-white border border-neutral-200 p-4 md:p-6 mb-8 max-w-xl mx-auto">
-      <img src="${IMG.zeitstrahl}" alt="Zeitleiste der Ideologiegeschichte seit Menschheitsbeginn" class="w-full rounded-xl" />
-    </div>
-    <div class="relative pl-6 border-l-2 border-neutral-200 space-y-8 mb-8">${strahl}</div>
-    <div class="rounded-2xl bg-neutral-900 text-neutral-100 p-6 md:p-8">
-      <h2 class="font-bold text-lg mb-2">Alle Typen, eine Dynamik</h2>
-      <p class="text-sm text-neutral-300 leading-relaxed">Was die Extremismen der vier Typen verbindet: Sie lassen keine anderen Perspektiven zu und werden antipluralistisch. Das Modell macht diese Dynamiken vergleichbar – und zeigt, dass Extremismus nicht nur an einem Ende eines Links-Rechts-Schemas liegt, sondern in jeder Richtung des politischen Denkens entstehen kann.</p>
-    </div>
-  </div>`;
-}
 
-function seiteAngebote(){
-  const spiel = SPIEL.map(([titel,texte])=>`
-    <details class="rounded-2xl bg-white border border-neutral-200 overflow-hidden">
-      <summary class="flex items-center justify-between px-6 py-4 font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"><span>${titel}</span><span class="acc-icon text-neutral-500">＋</span></summary>
-      <div class="px-6 pb-6 text-sm text-neutral-600 leading-relaxed space-y-3">${texte.map(t=>`<p>${t}</p>`).join("")}</div>
-    </details>`).join("");
-  return `
-  <div class="max-w-6xl mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold text-neutral-900 mb-3">Angebote & Formate</h1>
-    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Das Modell schult politisches Denken und ermöglicht spielerischen sowie visuellen Transfer für die politische Bildung.</p>
-    <div class="rounded-2xl bg-white border border-neutral-200 p-6 md:p-8 mb-10">
-      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-        <div><h2 class="text-2xl font-bold text-neutral-900">Das Brettspiel „Politik“</h2><p class="text-sm text-neutral-500 mt-1">4 Spieler:innen · Alter 16–96 · ca. 2 Stunden</p></div>
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400 text-neutral-900 uppercase tracking-wide">In Entwicklung</span>
-      </div>
-      <p class="text-neutral-600 leading-relaxed mb-6">Im Gesellschaftsspiel „Politik“ treten Sie zu viert zugleich gegeneinander und gemeinsam an. Als Chef:in einer Partei müssen Sie Gesetze ins Parlament bringen und Mehrheiten organisieren. Das Abstimmungsverhalten entscheidet über den Rückhalt in Ihrer Partei und über den Zustand des gemeinsam regierten Landes – beides zu stärken ist das Ziel des Spiels und führt zu zahlreichen Konflikten.</p>
-      <div class="grid sm:grid-cols-2 gap-4 mb-4">
-        <div class="rounded-2xl border border-neutral-200 bg-white p-3">
-          <img src="${IMG.spielbrett}" alt="Das Brettspiel „Politik“: Spielbrett mit Parlament in der Mitte und den vier Parteien an den Ecken" class="w-full rounded-xl" />
-          <p class="text-xs text-neutral-500 mt-2 text-center">Das Spielbrett: Parlament in der Mitte, die vier Parteien an den Ecken. (Illustration: Inga-Lill Kuhne)</p>
-        </div>
-        <div class="rounded-2xl border border-neutral-200 bg-white p-3">
-          <div><button type="button" class="zoom block w-full cursor-zoom-in"><span class="sr-only">Grafik vergrößern: </span><img src="${IMG.spiel}" alt="Klimaschutz als Beispiel einer Gesetzesinitiative im Brettspiel Politik" class="w-full rounded-xl" /></button><p class="text-xs text-neutral-500 mt-1 text-center">Zum Vergrößern antippen</p></div>
-          <p class="text-xs text-neutral-500 mt-2 text-center">Eine Gesetzesinitiative im Detail: Klimaschutz. (Illustration: Inga-Lill Kuhne)</p>
-        </div>
-      </div>
-      <div class="space-y-4">${spiel}</div>
-      <figure class="mt-4 rounded-2xl bg-white border border-neutral-200 p-4 text-center">
-        <img src="${IMG.regeln}" alt="Titel der Spielregeln: Politik – Macht, Strategie, Kompromiss" class="w-full max-w-md mx-auto" />
-        <figcaption class="text-sm text-neutral-600 mt-3">Die vollständigen Spielregeln sind <a href="#kontakt" class="underline font-medium hover:text-neutral-900">auf Anfrage</a> erhältlich.</figcaption>
-      </figure>
-      <div class="mt-6 p-4 rounded-xl bg-neutral-900 text-neutral-200 text-sm leading-relaxed"><strong class="text-white">Zielgruppen:</strong> alle, die Freude an Strategiespielen haben und sich für Politik interessieren. Kein Vorwissen nötig. Das Spiel macht Spaß, regt zu politischen Gesprächen an und eignet sich für die politische Bildungsarbeit.</div>
-    </div>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="rounded-2xl bg-white border border-neutral-200 p-6"><h3 class="font-semibold text-neutral-900 mb-2">Workshops & politische Bildung</h3><p class="text-sm text-neutral-600 leading-relaxed">In Workshops können Teilnehmende ihre eigenen inneren Stimmen kennenlernen und politische Haltungen als innere Aushandlung verstehen – ohne Moralismus. Das Modell bietet einen niedrigschwelligen Zugang für Gespräche über politische Haltungen.</p></div>
-      <div class="rounded-2xl bg-white border border-neutral-200 p-6"><h3 class="font-semibold text-neutral-900 mb-2">Dialog in Konflikten</h3><p class="text-sm text-neutral-600 leading-relaxed">Nicht der andere ist mein Feind – es ist sein inneres Team, das gerade eine andere Perspektive betont. Das Modell hilft, Ambivalenzen zu verstehen und Brücken zu bauen: Wer diese Prozesse kennt, kann besser zuhören, besser argumentieren und besser vermitteln.</p></div>
-    </div>
-  </div>`;
-}
 
 function seiteKontakt(){
   return `
   <div class="max-w-6xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold text-neutral-900 mb-3">Kontakt</h1>
-    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Sie interessieren sich für politikmensch und das Modell politischer Grundtypen? Sie haben Fragen oder Anregungen zum Modell, zu den Visualisierungen oder zum Spiel? Dann nehmen Sie gerne Kontakt auf.</p>
+    <p class="text-neutral-600 max-w-2xl mb-10 leading-relaxed">Sie interessieren sich für politikmensch und das Modell politischer Grundtypen? Sie haben Fragen oder Anregungen zum Modell oder zu den Visualisierungen? Dann nehmen Sie gerne Kontakt auf.</p>
     <div class="grid md:grid-cols-2 gap-6">
       <div class="rounded-2xl bg-white border border-neutral-200 p-6">
         <h2 class="font-semibold text-neutral-900 mb-4">politikmensch</h2>
@@ -2025,12 +1981,14 @@ document.addEventListener("keydown", function(e){ if(e.key!=="Escape") return;
 
 // ============ ROUTER ============
 function render(){
-  const hash = (location.hash || "#start").slice(1).split("?")[0];
-  const seiten = { start:seiteStart, modell:seiteModell, parteien:seiteParteien, praxis:seitePraxis, angebote:seiteAngebote, kontakt:seiteKontakt, impressum:seiteImpressum, datenschutz:seiteDatenschutz };
+  let hash = (location.hash || "#start").slice(1).split("?")[0];
+  // alte Links weiterleiten
+  hash = ({ praxis:"perspektiven", angebote:"start" })[hash] || hash;
+  const seiten = { start:seiteStart, modell:seiteModell, parteien:seiteParteien, perspektiven:seitePerspektiven, hintergrund:seiteHintergrund, kontakt:seiteKontakt, impressum:seiteImpressum, datenschutz:seiteDatenschutz };
   const fn = seiten[hash] || seiteStart;
   overlayEntfernen();
   zoomSchliessen();
-  const titel = { modell:"Das Modell", parteien:"Parteien im Modell", praxis:"Praxis", angebote:"Angebote & Formate", kontakt:"Kontakt", impressum:"Impressum", datenschutz:"Datenschutz" };
+  const titel = { modell:"Das Modell", parteien:"Parteien im Modell", perspektiven:"Perspektiven", hintergrund:"Hintergrund", kontakt:"Kontakt", impressum:"Impressum", datenschutz:"Datenschutz" };
   document.title = titel[hash] ? titel[hash] + " · politikmensch" : "politikmensch · Modell politischer Grundtypen";
   document.getElementById("inhalt").innerHTML = fn();
   animationStoppen(); animSchritt = 0;
